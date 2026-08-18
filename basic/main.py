@@ -1,19 +1,24 @@
-# Our knowledge
+from sentence_transformers import SentenceTransformer
+
+# Load embedding model
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+# Our documents
 documents = [
     "Python is a programming language.",
     "RAG retrieves relevant information and gives it to an LLM.",
     "React is used to build user interfaces."
 ]
 
-# User's question
+# User question
 question = "What is RAG?"
 
-# Simple retrieval
-for document in documents:
-    if "RAG" in document:
-        context = document
-        break
+# Convert documents into embeddings
+document_embeddings = model.encode(documents)
 
-# This is what we would give to the LLM
+# Convert question into an embedding
+question_embedding = model.encode(question)
+
 print("Question:", question)
-print("Retrieved context:", context)
+print("Number of document embeddings:", len(document_embeddings))
+print("Question embedding size:", len(question_embedding))
